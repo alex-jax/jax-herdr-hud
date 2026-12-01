@@ -138,12 +138,13 @@ try:
     released = state()
     assert released['window'] and not released['windowGrab'], released
     pointer('motion', 30, 740)
+    assert 'MetaBackgroundActor' in state()['pointer']['actor'], state()
     pointer('press')
     pointer('release')
     time.sleep(.8)
     after_outside = state()
-    assert not after_outside['window'], f'Outside click did not hide Hud after resize: {after_outside}'
-    print('PASS: GNOME Wayland corner drag resizes Hud; outside click hides it afterwards', flush=True)
+    assert after_outside['window'], f'Outside click hid Hud after resize: {after_outside}'
+    print('PASS: GNOME Wayland corner drag resizes Hud; outside click leaves it visible', flush=True)
 finally:
     try:
         Gio.DBusActionGroup.get(bus, 'io.github.herdr.Hud', '/io/github/herdr/Hud').activate_action('exit', None)

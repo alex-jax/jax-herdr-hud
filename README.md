@@ -8,14 +8,14 @@ build supports Apple silicon macOS 27+; see [Mac validation](macos/VALIDATION.md
 checks and limitations and [publication gates](docs/MACOS_VALIDATION.md).
 
 Both implementations include saved SSH machines, native remote terminal attachment,
-agent startup in new spaces, retained identity headings, configurable automatic
-hiding and update checks. Configure machines using `herdr machine add <ssh-host>`;
+agent startup in new spaces, retained identity headings, and update checks.
+Configure machines using `herdr machine add <ssh-host>`;
 agents must run inside Herdr on the remote host. Plain SSH shells are not
 automatically adopted. Remote access uses existing noninteractive SSH credentials.
 
 The joint release assets are the Debian package, native Apple silicon DMG, GNOME
 extension ZIP, complete source archive and checksums. On Ubuntu, extension
-revision 7 needs logout/login after installation. On Mac, update downloads are
+updates need logout/login after installation. On Mac, update downloads are
 verified and opened as a DMG; replace the app in `~/Applications` yourself.
 Herdr is installed separately on both platforms. See [Mac installation](macos/README.md).
 

@@ -309,9 +309,6 @@ class Hud(Gtk.Application):
         self.workspace_selection = {}
         self.collapsed_spaces = set()
         self.closing = False
-        self.auto_hide_id = 0
-        self.widget_interacting = False
-        self.widget_interaction_timeout = 0
         self.header_interaction_id = 0
         self.header_released_at = None
         self.header_press_time = Gdk.CURRENT_TIME
@@ -324,6 +321,7 @@ class Hud(Gtk.Application):
                 self.settings = {}
         except (OSError, ValueError):
             self.settings = {}
+        self.settings.pop('hide_on_focus_loss', None)
         configure_herdr(self.settings.get('herdr_path'))
         self.extension_pending = False
         self.auto_h_checked = False
@@ -345,12 +343,6 @@ class Hud(Gtk.Application):
             action = Gio.SimpleAction.new(name, None)
             action.connect('activate', lambda action, value, cb=callback: cb())
             self.add_action(action)
-        widget_action = Gio.SimpleAction.new('widget-interaction', GLib.VariantType.new('b'))
-        widget_action.connect('activate', lambda _action, value: self.widget_interaction(value.get_boolean()))
-        self.add_action(widget_action)
-        outside_action = Gio.SimpleAction.new('outside-click', None)
-        outside_action.connect('activate', lambda *_: self.outside_click())
-        self.add_action(outside_action)
         self.desktop.start()
         self.build_window()
         self.monitor = Monitor(lambda *a: idle(self.snapshot_changed, *a),
@@ -653,16 +645,8 @@ class Hud(Gtk.Application):
             wrap=True, xalign=0)
         self.extension_message.set_max_width_chars(55)
         floating.pack_start(self.extension_message, False, False, 0)
-        behavior = Gtk.Box(spacing=12)
-        behavior.pack_start(Gtk.Label(label='Automatically hide Hud when clicking outside', xalign=0, wrap=True), True, True, 0)
-        self.auto_hide_switch = Gtk.Switch()
-        self.auto_hide_switch.get_accessible().set_name('Automatically hide Hud when clicking outside')
-        self.auto_hide_switch.set_active(self.settings.get('hide_on_focus_loss', True) is True)
-        self.auto_hide_switch.connect('notify::active', self.auto_hide_changed)
-        behavior.pack_end(self.auto_hide_switch, False, False, 0)
-        floating.pack_start(behavior, False, False, 0)
-        floating.pack_start(Gtk.Label(label='Turn off to keep Hud open when using other apps.\nClicking H always opens or hides Hud.',
-                                     wrap=True, xalign=0), False, False, 0)
+        floating.pack_start(Gtk.Label(label='Click H to show or hide Hud.', wrap=True, xalign=0),
+                            False, False, 0)
         herdr = section('Herdr connection')
         self.setup_message = Gtk.Label(label='Use your existing Herdr installation.', wrap=True, xalign=0)
         self.setup_message.set_max_width_chars(55)
@@ -2172,21 +2156,6 @@ class Hud(Gtk.Application):
         idle(self.focus_selected_terminal)
         self.acknowledge()
 
-    def cancel_auto_hide(self):
-        if self.auto_hide_id:
-            GLib.source_remove(self.auto_hide_id)
-            self.auto_hide_id = 0
-
-    def widget_interaction(self, active):
-        if self.widget_interaction_timeout:
-            GLib.source_remove(self.widget_interaction_timeout)
-            self.widget_interaction_timeout = 0
-        self.widget_interacting = active
-        self.cancel_auto_hide()
-        if active:
-            # Recover if the extension disappears while holding the pointer.
-            self.widget_interaction_timeout = GLib.timeout_add_seconds(30, self.end_widget_interaction)
-
     def header_button_press(self, _header, event):
         if event.button != 1:
             return False
@@ -2196,8 +2165,7 @@ class Hud(Gtk.Application):
         if self.closing or self.header_interaction_id:
             return False
         # Mutter can temporarily deactivate a window during a move or resize.
-        # Keep the window visible until the gesture ends, without consuming it.
-        self.cancel_auto_hide()
+        # Restore focus after the gesture without consuming the press.
         self.header_released_at = None
         self.header_press_time = timestamp
         self.header_interaction_id = GLib.timeout_add(100, self.check_header_interaction)
@@ -2247,67 +2215,16 @@ class Hud(Gtk.Application):
             return GLib.SOURCE_CONTINUE
         self.header_interaction_id = 0
         self.header_released_at = None
-        self.cancel_auto_hide()
         if not self.window.is_active():
             self.window.present_with_time(self.header_press_time)
         return GLib.SOURCE_REMOVE
 
-    def end_widget_interaction(self):
-        self.widget_interaction_timeout = 0
-        self.widget_interacting = False
-        return GLib.SOURCE_REMOVE
-
-    def auto_hide_changed(self, switch, _property):
-        self.settings['hide_on_focus_loss'] = switch.get_active()
-        self.cancel_auto_hide()
-        self.save()
-        self.window_activity_changed(self.window, None)
-
     def window_activity_changed(self, window, _property):
-        self.cancel_auto_hide()
         if (not self.closing and window.get_visible() and not window.is_active()
-                and not self.widget_interacting and not self.header_interaction_id
-                and self.pointer_in_resize_area()):
+                and not self.header_interaction_id and self.pointer_in_resize_area()):
             self.begin_window_interaction(Gdk.CURRENT_TIME)
-        if (not self.closing and not self.widget_interacting and not self.header_interaction_id
-                and self.settings.get('hide_on_focus_loss', True) is True
-                and window.get_visible() and not window.is_active()):
-            self.auto_hide_id = GLib.timeout_add(150, self.check_auto_hide)
-
-    def check_auto_hide(self):
-        if (self.closing or self.widget_interacting or self.header_interaction_id
-                or not self.window.get_visible() or self.window.is_active()
-                or self.settings.get('hide_on_focus_loss', True) is not True):
-            self.auto_hide_id = 0
-            return GLib.SOURCE_REMOVE
-        if self.has_open_popup():
-            return GLib.SOURCE_CONTINUE
-        self.auto_hide_id = 0
-        self.hide()
-        return GLib.SOURCE_REMOVE
-
-    def has_open_popup(self):
-        # GTK moves focus to menus and transient windows without leaving Hud.
-        if Gtk.grab_get_current() is not None:
-            return True
-        for window in Gtk.Window.list_toplevels():
-            if not window.get_visible() or window is self.window:
-                continue
-            parent = window.get_transient_for()
-            while parent is not None:
-                if parent is self.window:
-                    return True
-                parent = parent.get_transient_for()
-        return False
-
-    def outside_click(self):
-        if (not self.closing and self.window.get_visible() and not self.widget_interacting
-                and not self.header_interaction_id and self.settings.get('hide_on_focus_loss', True) is True
-                and not self.has_open_popup()):
-            self.hide()
 
     def hide(self):
-        self.cancel_auto_hide()
         if self.header_interaction_id:
             GLib.source_remove(self.header_interaction_id)
             self.header_interaction_id = 0
@@ -2328,7 +2245,6 @@ class Hud(Gtk.Application):
             return
         self.save()
         self.closing = True
-        self.cancel_auto_hide()
         if self.sidebar_refresh_id:
             GLib.Source.remove(self.sidebar_refresh_id)
             self.sidebar_refresh_id = 0
@@ -2340,8 +2256,6 @@ class Hud(Gtk.Application):
         self.quit()
 
     def do_shutdown(self):
-        self.cancel_auto_hide()
-        self.widget_interaction(False)
         if self.header_interaction_id:
             GLib.source_remove(self.header_interaction_id)
             self.header_interaction_id = 0

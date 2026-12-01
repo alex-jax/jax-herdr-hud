@@ -53,16 +53,10 @@ upgrades Herdr. Other versions may work; core integration has been tested with 0
 are reported rather than restarting servers. The Credits (information) button contains the app version and all in-app
 attribution, including Alex Finn, Alex Jax, and Christian Hergert / Ptyxis.
 Settings groups compact controls into Appearance, Floating H, and Herdr connection.
-Under **Floating H**, **Automatically hide Hud when clicking outside** is on by default. Hud hides
-back to its floating H when another app or the desktop gets focus, including
-Alt+Tab. Open Hud menus and dialogs prevent automatic hiding until they close.
-Turn the switch off to keep Hud visible when working in another window; the
-choice is saved across restarts. This switch only controls automatic hiding;
-clicking H always opens or hides Hud. H shows the same terminals again, with agents
-and monitoring still running. Dragging H only moves the widget, even when Hud
-is open; it does not hide or open the window. Moving or resizing the Hud window
-does not trigger automatic hiding. Clicking the desktop background also hides
-Hud when the floating H extension is active and automatic hiding is enabled.
+Hud stays open when you click the desktop or switch apps. Use the header’s
+**Hide Hud** button or click the floating **H** to hide it. Click **H** again to
+restore the same terminals with agents and monitoring still running. Drag **H**
+to move the widget without changing the window’s visibility.
 The application icon is a plain H in a blue circle, without an activity dot.
 
 The following section is an alternative installation from source.

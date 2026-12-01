@@ -8,7 +8,6 @@ const methods = source.slice(source.indexOf('    _pointerEvent(event) {'), sourc
 const Clutter = {EventType: {BUTTON_PRESS: 1, MOTION: 2, BUTTON_RELEASE: 3, KEY_PRESS: 4},
     KEY_Escape: 27, ModifierType: {BUTTON1_MASK: 1}, EVENT_STOP: true, EVENT_PROPAGATE: false};
 const GLib = {PRIORITY_DEFAULT: 0, SOURCE_REMOVE: false, SOURCE_CONTINUE: true,
-    Variant: class { constructor(_type, value) { this.value = value; } },
     timeout_add: () => 1, Source: {remove() {}}};
 
 function fixture(visible) {
@@ -32,15 +31,14 @@ for (const visible of [false, true]) {
         const f = fixture(visible);
         f.instance._pointerEvent(f.event(1));
         f.instance._pointerEvent(f.event(3));
-        assert.deepEqual(f.calls, [['widget-interaction', true], ['widget-interaction', false], ['toggle', visible]]);
+        assert.deepEqual(f.calls, [['toggle', visible]]);
     });
     test(`drag preserves ${visible ? 'open' : 'closed'} state`, () => {
         const f = fixture(visible);
         f.instance._pointerEvent(f.event(1));
         f.instance._pointerEvent(f.event(2, 80, 90));
         f.instance._pointerEvent(f.event(3, 80, 90));
-        assert.deepEqual(f.calls, [['widget-interaction', true], ['widget-interaction', false],
-            ...(visible ? [['show', undefined]] : [])]);
+        assert.deepEqual(f.calls, visible ? [['show', undefined]] : []);
         assert.deepEqual([f.instance._bubble.x, f.instance._bubble.y], [75, 85]);
     });
 }

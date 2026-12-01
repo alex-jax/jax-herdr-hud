@@ -139,8 +139,8 @@ try:
     bubble = state()
     pointer('motion', bubble['x'] + 28, bubble['y'] + 28)
     pointer('press')
-    # Reproduce auto-hide between pointer press and release. Release must still
-    # hide, not toggle the now-hidden window back open.
+    # Another explicit hide may run before the widget receives the release.
+    # The click should still leave the window hidden.
     actions.activate_action('hide', None)
     time.sleep(.3)
     pointer('release')
@@ -149,7 +149,7 @@ try:
     pointer('press'); pointer('release')
     time.sleep(.5)
     assert state()['window'], state()
-    print('PASS: bubble hides an open Hud even if auto-hide wins the press/release race; next click reopens', flush=True)
+    print('PASS: bubble hides an open Hud even if an explicit hide happens before release; next click reopens', flush=True)
     pointer('accent-red')
     time.sleep(.3)
     red = state()['accent']

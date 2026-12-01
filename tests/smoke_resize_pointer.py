@@ -71,8 +71,10 @@ with tempfile.TemporaryDirectory(prefix='hud-resize-pointer-') as tmp:
         assert after.width > before.width and after.height > before.height, (before, after)
         until(lambda: app.window.is_active())
         outside.show_all(); outside.present()
-        until(lambda: not app.window.get_visible())
-        print('PASS: corner drag resizes Hud, preserves visibility and still permits outside auto-hide')
+        until(lambda: outside.is_active() and not app.window.is_active())
+        pump(.5)
+        assert app.window.get_visible(), 'Losing focus after resizing hid Hud'
+        print('PASS: corner drag resizes Hud; losing focus afterwards leaves it visible')
     finally:
         pointer('mouseup', 1)
         outside.destroy()

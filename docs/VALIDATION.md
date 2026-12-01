@@ -1,5 +1,27 @@
 # Validation
 
+## Ubuntu explicit window hiding — 1 December 2026
+
+On the Ubuntu 26.04.1 arm64 VM with GNOME Shell 50.1 and Herdr 0.9.5,
+62 Python unit tests and 10 extension JavaScript tests passed. The extracted
+Debian package passed GTK window visibility, titlebar, resize, sidebar and
+desktop smoke tests. Focus loss left Hud visible, and the header button and
+Shell actions still controlled visibility.
+
+The full headless GNOME extension smoke passed against the extracted launcher
+and extension. A separate Wayland resize smoke timed out before pointer input
+on its first run and passed on retry. Its virtual pointer clicked the desktop
+background after resizing and confirmed that Hud stayed visible.
+
+Tested Debian SHA-256:
+`54be887c395ad5b49acb93a5b9d26ff23e47b01e0b76eb74a0be97b61635907f`.
+
+The same package was installed in the local VM. The installed launcher,
+companion, extension and manual matched the extracted files. Hud restarted
+successfully and the Herdr server PIDs and session inventory stayed the same.
+The desktop still had extension revision 7 loaded. A fresh login loads
+revision 8.
+
 ## Widget gestures and outside-click hiding — 11 November 2026
 
 On Ubuntu 26.04 ARM64 with GNOME Shell 50, a disposable headless Wayland
