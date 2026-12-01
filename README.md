@@ -3,9 +3,12 @@
 A native companion for local and saved remote Herdr terminals and agents:
 GTK/VTE on Ubuntu 26.04 / GNOME 50, and AppKit/SwiftTerm on Apple silicon macOS.
 
-**[Version 1.5](https://github.com/alex-jax/jax-herdr-hud/releases/tag/v1.5) ships Ubuntu and Mac together.** The native Mac
+**[Version 1.5.1](https://github.com/alex-jax/jax-herdr-hud/releases/tag/v1.5.1) ships Ubuntu and Mac together.** The native Mac
 build supports Apple silicon macOS 27+; see [Mac validation](macos/VALIDATION.md) for completed
 checks and limitations and [publication gates](docs/MACOS_VALIDATION.md).
+
+Hud stays open when you click elsewhere or switch apps. Use **−** to hide it
+or click the floating **H** to hide or restore it.
 
 Both implementations include saved SSH machines, native remote terminal attachment,
 agent startup in new spaces, retained identity headings, and update checks.

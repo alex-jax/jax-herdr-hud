@@ -1,9 +1,10 @@
 # Herdr Hud for macOS
 
-Native AppKit/SwiftTerm companion for **macOS 27 on Apple silicon**, version **1.5**.
-This joint Ubuntu/macOS release adds saved SSH machines, agent startup in new
-spaces, remembered terminal identities, palette-matching identity tooltips,
-and in-app update checks.
+Native AppKit/SwiftTerm companion for **macOS 27 on Apple silicon**, version **1.5.1**.
+This joint Ubuntu/macOS patch keeps Hud open when you click elsewhere or
+switch apps. If you are updating from native Mac 1.5, download the DMG from
+GitHub and replace the app in `~/Applications`. Version 1.5.1 adds support for
+patch versions to the in-app updater.
 
 Validation details and limitations are recorded in [VALIDATION.md](VALIDATION.md).
 The older GTK/VTE Mac experiment is not the native application shipped here.
@@ -35,7 +36,7 @@ macos/scripts/build-dmg.sh
 ```
 
 This builds the release app and creates
-`macos/dist/jax-herdr-hud-1.5-macos-arm64.dmg` plus a SHA-256 file.
+`macos/dist/jax-herdr-hud-1.5.1-macos-arm64.dmg` plus a SHA-256 file.
 The image contains the app, an Applications shortcut, installation/first-launch
 instructions, and a source archive with the current Mac source, shared palette
 sources, licenses, and pinned Swift dependency sources. It excludes personal

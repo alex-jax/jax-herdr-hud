@@ -61,8 +61,11 @@
         try require(!initial.canClose(pane: pane), "first terminal protected")
         try require(!app.emptyAgents.isHidden, "empty Agents message is visible")
         try await until("Hud app activation") { NSApp.isActive }
-        NSApp.deactivate()
-        try await until("Hud app deactivation") { !NSApp.isActive }
+        guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first
+        else { throw HudError.message("Missing Finder for app-switch check") }
+        NSApp.yieldActivation(to: finder)
+        try require(finder.activate(from: .current, options: []), "Finder activation request")
+        try await until("Finder activation and Hud deactivation") { finder.isActive && !NSApp.isActive }
         try await Task.sleep(nanoseconds: 250_000_000)
         try require(app.window.isVisible, "Hud stays visible after deactivation")
         guard let hideButton = app.chromeButtons.first(where: { $0.action == #selector(HudApp.hideHud) })

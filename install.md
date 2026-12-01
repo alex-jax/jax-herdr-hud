@@ -2,9 +2,9 @@
 
 ## macOS — Apple silicon
 
-The Apple silicon Mac port targets macOS 26 and 27 and remains in development.
-There is no Mac installer in the stable 1.3 release. See the [Mac installation,
-updates and removal guide](docs/MACOS.md) for test builds and validation status.
+The native Mac app requires Apple silicon and macOS 27 or later. Download the
+`*-macos-arm64.dmg` from the [release page](https://github.com/alex-jax/jax-herdr-hud/releases)
+and follow the [Mac installation guide](macos/README.md).
 
 ## Ubuntu
 
@@ -47,9 +47,9 @@ sudo apt install ./downloaded-file.deb
 
 ## Updating
 
-**Moving to 1.5:** Hud 1.2 can detect and install this update using the download
-arrow. Older versions that do not recognize two-part version numbers must be
-updated manually by downloading the `.deb` under **Assets**.
+**Moving to 1.5.1 on macOS:** Download the new DMG from the GitHub release page
+and replace Hud in `~/Applications`. The native 1.5 update checker recognizes
+two-part release versions. The 1.5.1 updater recognizes patch releases too.
 
 Hud checks GitHub silently every six hours. When the download arrow appears,
 click it to download and install the new `.deb`. Approve Ubuntu's password prompt

@@ -21,9 +21,11 @@ public enum HudUpdates {
   }
   public static func version(_ value: String) -> [Int]? {
     let text = value.hasPrefix("v") ? String(value.dropFirst()) : value
-    guard text.range(of: "^[0-9]+\\.[0-9]+$", options: .regularExpression) != nil else { return nil }
-    let parts = text.split(separator: ".").compactMap { Int($0) }
-    return parts.count == 2 ? parts : nil
+    guard text.range(of: "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$", options: .regularExpression) != nil else { return nil }
+    let components = text.split(separator: ".")
+    let parts = components.compactMap { Int($0) }
+    guard parts.count == components.count else { return nil }
+    return parts.count == 2 ? parts + [0] : parts
   }
   public static func newer(_ candidate: String, than installed: String) -> Bool {
     guard let a = version(candidate), let b = version(installed) else { return false }

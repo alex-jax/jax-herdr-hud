@@ -1,9 +1,9 @@
 # Build and publish on GitHub
 
-## Joint release 1.5
+## Joint release 1.5.1
 
 Ship Ubuntu and the native Apple silicon Mac app together from the same source
-commit and tag `v1.5`. Keep the GitHub release in draft until both platform artifacts
+commit and tag `v1.5.1`. Keep the GitHub release in draft until both platform artifacts
 are verified as described in [MACOS_VALIDATION.md](MACOS_VALIDATION.md). Do not publish an Ubuntu-only release for this version.
 
 Ubuntu targets 26.04 / GNOME 50. The native AppKit/SwiftTerm app targets macOS 27;
@@ -13,7 +13,7 @@ are unsupported and are not publication gates (owner decision, 12 November 2026)
 
 ## Prepare the version
 
-Set `VERSION = '1.5'` and `RELEASE_TAG = 'v1.5'` in `app_info.py` before
+Set `VERSION = '1.5.1'` and `RELEASE_TAG = 'v1.5.1'` in `app_info.py` before
 building. The update checker uses the release tag, including prerelease ordering.
 The GNOME extension revision is separate; change it only when the extension changes.
 Review [CHANGELOG.md](../CHANGELOG.md), the manual and installation guide together.
@@ -55,10 +55,10 @@ Source test results do not establish that a new Debian artifact passed its check
 
 ## Publish
 
-Commit the reviewed source and documentation, tag the same commit `v1.5`, and
+Commit the reviewed source and documentation, tag the same commit `v1.5.1`, and
 push the commit and tag. Create a regular GitHub release with the approved release
 notes; leave **Set as a pre-release** unchecked and mark it as the latest release.
-Upload the tested `.deb`, `jax-herdr-hud-1.5-macos-arm64.dmg`, extension ZIP,
+Upload the tested `.deb`, `jax-herdr-hud-1.5.1-macos-arm64.dmg`, extension ZIP,
 complete source archive and checksums under Assets. Verify the mounted DMG bundle
 and its ad-hoc signature, and compare the installed app to the build. Keep one
 installed app at `~/Applications/Herdr Hud.app`. Update publication status

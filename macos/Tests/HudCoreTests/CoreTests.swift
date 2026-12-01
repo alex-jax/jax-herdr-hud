@@ -185,11 +185,19 @@ final class CoreTests {
     expectEqual(local.terminalDirectory(foreground: nil, cwd: nil, localHome: "/Users/jax"), "/Users/jax")
     expectTrue(HudUpdates.newer("v1.5", than: "1.4"))
     expectFalse(HudUpdates.newer("v1.5", than: "1.5"))
+    expectTrue(HudUpdates.newer("v1.5.1", than: "1.5"))
+    expectTrue(HudUpdates.newer("v1.5.10", than: "1.5.2"))
+    expectFalse(HudUpdates.newer("v1.5.0", than: "1.5"))
+    expectFalse(HudUpdates.newer("v1.5.1-preview", than: "1.5"))
+    expectNil(HudUpdates.version("1.5.999999999999999999999999"))
     expectFalse(HudUpdates.newer("v1.5-preview", than: "1.4"))
     let data = Data(#"[{"tag_name":"v1.5","draft":false,"assets":[{"name":"jax-herdr-hud-1.5-macos-arm64.dmg","browser_download_url":"https://example.invalid","size":10}]},{"tag_name":"v1.6","draft":true,"assets":[]}]"#.utf8)
     let releases = try JSONDecoder().decode([HudRelease].self, from: data)
     expectEqual(HudUpdates.choose(releases, current: "1.4")?.tag_name, "v1.5")
     expectError(try HudUpdates.installer(releases[0]))
+    let patch = Data(#"{"tag_name":"v1.5.1","draft":false,"assets":[{"name":"jax-herdr-hud-1.5.1-macos-arm64.dmg","browser_download_url":"https://example.invalid","size":10}]}"#.utf8)
+    let patchRelease = try JSONDecoder().decode(HudRelease.self, from: patch)
+    expectEqual(HudUpdates.choose(releases + [patchRelease], current: "1.5")?.tag_name, "v1.5.1")
   }
 
   func testLegacyAutoHidePreference() throws {

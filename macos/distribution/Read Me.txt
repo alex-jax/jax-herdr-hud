@@ -1,6 +1,6 @@
-HERDR HUD — macOS 1.5
-Ubuntu 1.2 terminal interaction update: plain-text drag selection and history,
-clipboard text paste, browser links, paired CLI colors, focus, and VS Code Dark.
+HERDR HUD — macOS 1.5.1
+Hud stays open when you click elsewhere or switch apps. Use the − button to hide
+it or the floating H to hide or restore it.
 
 REQUIREMENTS
 • Apple silicon Mac (M1 or later), macOS 27 or later.

@@ -1,5 +1,18 @@
 # Release notes
 
+## 1.5.1 — Ubuntu and native Mac, 1 December 2026
+
+- Keep Hud visible when you click elsewhere or switch apps. Automatic hiding
+  interrupted work across windows by making the terminal disappear. Use the
+  **−** button to hide Hud or click the floating **H** to hide or restore it.
+  Hiding keeps terminals and agents running.
+- Remove the auto-hide setting and keep other saved preferences. Ubuntu
+  includes GNOME extension revision 8, which loads after you log out and back in.
+- Bring the Mac Window → Move to Display menu into the published build.
+- On Mac, download this DMG from GitHub once to move from 1.5 to 1.5.1. The
+  installed 1.5 app recognizes two-part releases. Starting with 1.5.1, the
+  native Mac updater also recognizes patch releases.
+
 ## 1.5 — Ubuntu and native Mac, 12 November 2026
 
 - Discover enabled saved SSH machines and display their remote spaces and agents with machine/session labels.

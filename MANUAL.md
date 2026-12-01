@@ -9,11 +9,8 @@ GNOME Shell extension providing a floating **H** button. The project targets
 Herdr 0.9.1 or 0.9.5 and GNOME 50 on Ubuntu/Wayland. The companion can run without the
 extension, but the floating button and Shell-managed window placement require it.
 
-This manual describes the Ubuntu 1.4 build. The Apple silicon Mac port
-retains these terminal interactions, with native Mac desktop integration still
-under development and no Mac installer included in the Ubuntu 1.4 build. See [the Mac
-guide](docs/MACOS.md) for platform setup, preferences, login startup, installer
-behavior and validation status.
+This manual describes the Ubuntu 1.5.1 build. See the [native Mac guide](macos/README.md)
+for Apple silicon installation, platform setup, preferences and login startup.
 See [CHANGELOG.md](CHANGELOG.md) for release notes and publication status.
 
 A remix of Alex Finn’s version by [Alex Jax](https://github.com/alex-jax).

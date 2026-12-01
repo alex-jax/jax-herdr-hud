@@ -1,4 +1,15 @@
-# Herdr Hud 1.5 — native macOS
+# Herdr Hud 1.5.1 — native macOS
+
+Hud stays visible when you click elsewhere or switch apps. This keeps terminals
+in view while you work in another window. Use the **−** button to hide Hud or
+the floating **H** to hide or restore it. The auto-hide setting has been removed.
+
+The **Window → Move to Display** menu moves Hud between connected displays.
+
+When upgrading from 1.5, download the DMG manually and replace the app in
+`~/Applications`. The native updater recognizes patch releases from 1.5.1 onward.
+
+## 1.5
 
 Native AppKit/SwiftTerm application for Apple silicon and macOS 27 or later.
 

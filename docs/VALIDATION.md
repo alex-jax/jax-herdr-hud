@@ -1,5 +1,28 @@
 # Validation
 
+## Joint 1.5.1 patch — 1 December 2026
+
+The Ubuntu 26.04.1 arm64 VM passed 62 Python unit tests. The extracted 1.5.1
+Debian package passed the window visibility, sidebar and disposable Herdr
+desktop smoke tests. APT simulation upgraded only Hud. Ten extension
+JavaScript tests passed. On this artifact, headless GNOME lifecycle and resize
+runs stalled before pointer coverage. The launcher, extension and companion
+matched the prior Wayland-tested package byte for byte except for the app
+version and release tag in `app_info.py`. The installed 1.5.1 companion and
+extension matched the extracted files. Hud restarted, extension revision 8
+was active, and the existing Herdr server PIDs and session inventory stayed
+the same.
+
+On macOS 27.2.1 arm64, `HudCoreChecks` passed, including patch version
+ordering and release selection. The debug desktop smoke passed with Herdr
+0.9.5 after switching the focus-loss test from standalone deactivation to a
+coordinated app switch to Finder. The signed arm64 app mounted from the DMG
+matched the installed 1.5.1 executable. Hud started with its main window and
+floating H, and the Herdr session inventory stayed the same.
+
+- Debian SHA-256 `5a357788a0429c46dd6bfe18432e1967125f6b842d83fbbc67be03fa10e71078`
+- Mac DMG SHA-256 `cdf63df1e9d8d9a76e62571a8f3dd07f94d68d8c0b892939460f194cd9a26baf`
+
 ## Ubuntu explicit window hiding — 1 December 2026
 
 On the Ubuntu 26.04.1 arm64 VM with GNOME Shell 50.1 and Herdr 0.9.5,

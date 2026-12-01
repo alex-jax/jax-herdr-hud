@@ -2,9 +2,13 @@ import AppKit
 import HudCore
 
 extension HudApp {
+  var appVersion: String {
+    Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5.1"
+  }
+
   func startUpdates() {
     guard !CommandLine.arguments.contains("--smoke-test") else { return }
-    let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5"
+    let current = appVersion
     if let data = UserDefaults.standard.data(forKey: "HudAvailableUpdate"),
       let release = try? JSONDecoder().decode(HudRelease.self, from: data),
       HudUpdates.newer(release.tag_name, than: current) {
@@ -22,7 +26,7 @@ extension HudApp {
     if !manual && Date().timeIntervalSince1970 - last < HudUpdates.interval { return }
     updateBusy = true
     UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "HudUpdateChecked")
-    let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5"
+    let current = appVersion
     if manual { status.stringValue = "Checking for updates…" }
     DispatchQueue.global().async { [weak self] in
       let result = Result { try HudUpdates.choose(HudUpdates.releases(), current: current) }

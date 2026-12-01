@@ -1,6 +1,6 @@
 """Public release identity (kept separate from the GNOME extension revision)."""
-VERSION = '1.5'
-RELEASE_TAG = 'v1.5'
+VERSION = '1.5.1'
+RELEASE_TAG = 'v1.5.1'
 APP_NAME = 'Herdr Hud'
 SNAP_NAME = 'herdr-hud-alex-jax'
 EXTENSION_UUID = 'herdr-hud@alex-jax.github.io'

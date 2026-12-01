@@ -982,7 +982,7 @@ final class HudApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVi
   }
   @objc func about() {
     NSApp.orderFrontStandardAboutPanel(options: [
-      .applicationName: "Herdr Hud", .applicationVersion: "1.5 · macOS",
+      .applicationName: "Herdr Hud", .applicationVersion: "\(appVersion) · macOS",
       .credits: NSAttributedString(
         string:
           "Native macOS port of Alex Jax’s independent Ubuntu remix.\nOriginal Herdr HUD: Alex Finn.\nPalettes: Christian Hergert / Ptyxis. Terminal: SwiftTerm contributors.\nIcons: GNOME Project. Interface font: DejaVu.\nGPL-3.0-or-later; third-party notices are bundled."
