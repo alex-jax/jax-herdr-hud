@@ -58,8 +58,6 @@ final class HudApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVi
   var tooltipDismiss: DispatchWorkItem?
   var desktopActive = true
   var normalFrame: NSRect = .zero
-  var outsideClickMonitor: Any?
-  var menuTracking = 0
   let windowMenu = NSMenu(title: "Window")
 
   func applicationDidFinishLaunching(_ notification: Notification) {
@@ -77,19 +75,6 @@ final class HudApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVi
     installMenu()
     buildWindow()
     buildDesktop()
-    outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] _ in
-      self?.outsideClick(at: NSEvent.mouseLocation)
-    }
-    observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object:nil, queue:.main) { [weak self] _ in self?.menuTracking += 1 })
-    observers.append(NotificationCenter.default.addObserver(forName: NSMenu.didEndTrackingNotification, object:nil, queue:.main) { [weak self] _ in
-      if let self { self.menuTracking = max(0, self.menuTracking - 1) }
-    })
-    observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object:nil, queue:.main) { [weak self] _ in
-      DispatchQueue.main.asyncAfter(deadline:.now()+0.1) {
-        guard let self, !self.closing, !NSApp.isActive else { return }
-        self.outsideClick(at:NSEvent.mouseLocation)
-      }
-    })
     applyTheme()
     let loginLaunch =
       NSAppleEventManager.shared().currentAppleEvent?.paramDescriptor(forKeyword: keyAEPropData)?
@@ -804,10 +789,6 @@ final class HudApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVi
       }
     }
   }
-  @objc func toggleAutoHide(_ sender: NSButton) {
-    prefs.autoHide = sender.state == .on
-    save()
-  }
   @objc func newSpace() {
     let labels = snapshots.values.flatMap { $0.1.workspaces.compactMap(\.label) }
     var n = 1
@@ -933,12 +914,6 @@ final class HudApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVi
     terminals.values.forEach { $0.endHistorySelection() }
     save()
     window.orderOut(nil)
-  }
-  func outsideClick(at point: NSPoint) {
-    guard prefs.autoHide, !bubbleView.isInteracting, menuTracking == 0, !showingSetup, window.isVisible, !bubble.frame.contains(point),
-      NSApp.modalWindow == nil, window.attachedSheet == nil,
-      settingsController?.window?.isVisible != true, !window.inLiveResize else { return }
-    hideHud()
   }
   @objc func toggle() { if window.isVisible { hideHud() } else { show() } }
   @objc func quit() { NSApp.terminate(nil) }
@@ -1092,7 +1067,6 @@ final class HudApp: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTableVi
   func applicationWillTerminate(_ notification: Notification) {
     closing = true
     updateTimer?.invalidate()
-    if let outsideClickMonitor { NSEvent.removeMonitor(outsideClickMonitor) }
     save()
     monitor?.stop()
     terminals.values.forEach { $0.detach() }

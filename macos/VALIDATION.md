@@ -1,5 +1,17 @@
 # macOS validation — 24 September 2026
 
+## Explicit window hiding — 1 December 2026
+
+On macOS 27.2.1 arm64, `HudCoreChecks` passed, including loading preferences
+that contain the retired auto-hide key. The debug desktop smoke passed with a
+disposable Herdr 0.9.5 server. AppKit deactivation left Hud visible. The header
+button hid the window, and the floating widget's accessibility action hid and
+restored it while retaining the live attachment.
+
+The signed release bundle was installed, and its executable matched the build.
+After restarting Hud, the main window and floating H were visible and the
+existing Herdr server was still running.
+
 ## Outside-click hiding — 11 November 2026
 
 On macOS 27.2 arm64, HudCoreChecks and the debug desktop smoke passed with a

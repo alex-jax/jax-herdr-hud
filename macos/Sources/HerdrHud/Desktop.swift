@@ -35,7 +35,6 @@ final class BubbleView: NSView {
   var moved: (() -> Void)?
   var unread = 0 { didSet { setAccessibilityLabel("Herdr Hud, \(unread) unread terminals. Click to open, drag to move."); needsDisplay = true } }
   private var downEvent: NSEvent?
-  var isInteracting: Bool { downEvent != nil }
   private var original: NSPoint?
   private var nativeDrag = false
   private var cancelled = false

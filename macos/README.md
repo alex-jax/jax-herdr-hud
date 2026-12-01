@@ -3,7 +3,7 @@
 Native AppKit/SwiftTerm companion for **macOS 27 on Apple silicon**, version **1.5**.
 This joint Ubuntu/macOS release adds saved SSH machines, agent startup in new
 spaces, remembered terminal identities, palette-matching identity tooltips,
-a saved automatic-hiding preference, and in-app update checks.
+and in-app update checks.
 
 Validation details and limitations are recorded in [VALIDATION.md](VALIDATION.md).
 The older GTK/VTE Mac experiment is not the native application shipped here.
@@ -70,8 +70,8 @@ menus/dialogs can still differ from GTK.
   Login startup is opt-in. macOS may require approval in System Settings.
 - Closing the window hides it and keeps monitoring and attachments alive. **Quit**
   disconnects only Hud's attach clients. Herdr servers, shells, and agents remain.
-- Clicking outside the app hides Hud to the floating H. Clicking or dragging H
-  itself does not count as an outside click.
+- Hud stays open when you click outside it or switch apps. Use the header's
+  **Hide Hud** button or click the floating **H** to hide it. Click **H** again to restore it.
 - When the terminal title begins with `user@host`, the heading shows that identity,
   including for SSH or containers that report it. The last reported identity is remembered per terminal while an agent runs.
   Without a reported identity, local agents use the local user/host and remote

@@ -89,11 +89,10 @@ public struct Preferences: Codable {
   public var sectionPosition: Double = 260
   public var spacesExpanded = true
   public var agentsExpanded = true
-  public var autoHide = true
   public init() {}
   enum CodingKeys: CodingKey {
     case herdrPath, appearance, palette, windowFrame, bubbleFrame, sidebarWidth, sectionPosition,
-      spacesExpanded, agentsExpanded, autoHide
+      spacesExpanded, agentsExpanded
   }
   public init(from decoder: Decoder) throws {
     self.init()
@@ -110,7 +109,6 @@ public struct Preferences: Codable {
     sectionPosition = sectionPosition.isFinite ? max(60, sectionPosition) : 260
     spacesExpanded = (try? c.decode(Bool.self, forKey: .spacesExpanded)) ?? true
     agentsExpanded = (try? c.decode(Bool.self, forKey: .agentsExpanded)) ?? true
-    autoHide = (try? c.decode(Bool.self, forKey: .autoHide)) ?? true
   }
   public static var directory: URL {
     #if DEBUG

@@ -190,8 +190,15 @@ final class CoreTests {
     let releases = try JSONDecoder().decode([HudRelease].self, from: data)
     expectEqual(HudUpdates.choose(releases, current: "1.4")?.tag_name, "v1.5")
     expectError(try HudUpdates.installer(releases[0]))
-    let prefs = try JSONDecoder().decode(Preferences.self, from: Data(#"{"autoHide":false}"#.utf8))
-    expectFalse(prefs.autoHide)
+  }
+
+  func testLegacyAutoHidePreference() throws {
+    let data = Data(#"{"autoHide":true,"palette":"nord","sidebarWidth":275}"#.utf8)
+    let prefs = try JSONDecoder().decode(Preferences.self, from: data)
+    expectEqual(prefs.palette, "nord")
+    expectEqual(prefs.sidebarWidth, 275)
+    let saved = try JSONSerialization.jsonObject(with: JSONEncoder().encode(prefs)) as? [String: Any]
+    expectNil(saved?["autoHide"])
   }
 
 }
@@ -200,6 +207,7 @@ final class CoreTests {
   static func main() throws {
     let suite = CoreTests()
     try suite.testRemoteRoutingAndUpdates()
+    try suite.testLegacyAutoHidePreference()
     suite.testTerminalTitleIdentity()
     suite.testAttentionTransitions()
     try suite.testEnvironmentAndExplicitExecutable()
